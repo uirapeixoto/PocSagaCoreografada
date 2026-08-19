@@ -1,0 +1,24 @@
+## .NET build output — matches bin/ and obj/ at any depth, so this
+## covers every project under src/ and tests/ (e.g. src/Order.Service/Order.Api/bin/,
+## tests/Order.UnitTests/obj/) without listing each one individually.
+**/bin/
+**/obj/
+*.user
+*.suo
+
+## IDEs
+.vs/
+.vscode/
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Test / coverage
+TestResults/
+coverage*.json
+coverage*.xml
+
+## Docker
+docker-compose.override.yml

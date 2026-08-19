@@ -1,0 +1,51 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Order.Service/">
+    <Project Path="src/Order.Service/Order.Api/Order.Api.csproj" />
+    <Project Path="src/Order.Service/Order.Application/Order.Application.csproj" />
+    <Project Path="src/Order.Service/Order.Domain/Order.Domain.csproj" />
+    <Project Path="src/Order.Service/Order.Infrastructure/Order.Infrastructure.csproj" />
+    <Project Path="src/Order.Service/Order.Worker/Order.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Payment.Service/">
+    <Project Path="src/Payment.Service/Payment.Api/Payment.Api.csproj" />
+    <Project Path="src/Payment.Service/Payment.Application/Payment.Application.csproj" />
+    <Project Path="src/Payment.Service/Payment.Domain/Payment.Domain.csproj" />
+    <Project Path="src/Payment.Service/Payment.Infrastructure/Payment.Infrastructure.csproj" />
+    <Project Path="src/Payment.Service/Payment.Worker/Payment.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/SagaDashboard.Service/">
+    <Project Path="src/SagaDashboard.Service/SagaDashboard.Api/SagaDashboard.Api.csproj" />
+    <Project Path="src/SagaDashboard.Service/SagaDashboard.Infrastructure/SagaDashboard.Infrastructure.csproj" />
+    <Project Path="src/SagaDashboard.Service/SagaDashboard.Worker/SagaDashboard.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Shared.Contracts/Shared.Contracts.csproj" />
+    <Project Path="src/Shared/Shared.Infrastructure/Shared.Infrastructure.csproj" />
+    <Project Path="src/Shared/Shared.Messaging/Shared.Messaging.csproj" />
+  </Folder>
+  <Folder Name="/src/Shipping.Service/">
+    <Project Path="src/Shipping.Service/Shipping.Api/Shipping.Api.csproj" />
+    <Project Path="src/Shipping.Service/Shipping.Application/Shipping.Application.csproj" />
+    <Project Path="src/Shipping.Service/Shipping.Domain/Shipping.Domain.csproj" />
+    <Project Path="src/Shipping.Service/Shipping.Infrastructure/Shipping.Infrastructure.csproj" />
+    <Project Path="src/Shipping.Service/Shipping.Worker/Shipping.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Stock.Service/">
+    <Project Path="src/Stock.Service/Stock.Api/Stock.Api.csproj" />
+    <Project Path="src/Stock.Service/Stock.Application/Stock.Application.csproj" />
+    <Project Path="src/Stock.Service/Stock.Domain/Stock.Domain.csproj" />
+    <Project Path="src/Stock.Service/Stock.Infrastructure/Stock.Infrastructure.csproj" />
+    <Project Path="src/Stock.Service/Stock.Worker/Stock.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Order.IntegrationTests/Order.IntegrationTests.csproj" />
+    <Project Path="tests/Order.UnitTests/Order.UnitTests.csproj" />
+    <Project Path="tests/Payment.IntegrationTests/Payment.IntegrationTests.csproj" />
+    <Project Path="tests/Payment.UnitTests/Payment.UnitTests.csproj" />
+    <Project Path="tests/Shipping.IntegrationTests/Shipping.IntegrationTests.csproj" />
+    <Project Path="tests/Shipping.UnitTests/Shipping.UnitTests.csproj" />
+    <Project Path="tests/Stock.IntegrationTests/Stock.IntegrationTests.csproj" />
+    <Project Path="tests/Stock.UnitTests/Stock.UnitTests.csproj" />
+  </Folder>
+</Solution>
