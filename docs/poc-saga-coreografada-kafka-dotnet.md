@@ -12,7 +12,7 @@ Mesma jornada do artigo, com 4 serviços autônomos que só se comunicam via eve
 
 | Serviço | Evento(s) consumido(s) | Evento(s) publicado(s) |
 |---|---|---|
-| **Order Service** (Pedido) | `PaymentRefunded`, `ShipmentFailed` | `OrderCreated`, `OrderCancelled` |
+| **Order Service** (Pedido) | `PaymentFailed`, `PaymentRefunded`, `ShipmentFailed` | `OrderCreated`, `OrderCancelled` |
 | **Payment Service** (Pagamento) | `OrderCreated`, `StockRejected` | `PaymentApproved`, `PaymentRefunded`, `PaymentFailed` |
 | **Stock Service** (Estoque) | `PaymentApproved` | `StockReserved`, `StockRejected` |
 | **Shipping Service** (Envio) | `StockReserved` | `ShipmentScheduled`, `ShipmentFailed` |
@@ -116,7 +116,7 @@ public sealed record EventMetadata(string CorrelationId, string SourceService);
 | `order.cancelled` | 3 | `orderId` | Order Service | — (terminal) |
 | `payment.approved` | 3 | `orderId` | Payment Service | Stock Service |
 | `payment.refunded` | 3 | `orderId` | Payment Service | Order Service |
-| `payment.failed` | 3 | `orderId` | Payment Service | Order Service (opcional, mesmo tratamento de `refunded`) |
+| `payment.failed` | 3 | `orderId` | Payment Service | Order Service (mesmo tratamento de `refunded`: cancela o pedido) |
 | `stock.reserved` | 3 | `orderId` | Stock Service | Shipping Service |
 | `stock.rejected` | 3 | `orderId` | Stock Service | Payment Service |
 | `shipment.scheduled` | 3 | `orderId` | Shipping Service | Order Service (fecha a saga) |

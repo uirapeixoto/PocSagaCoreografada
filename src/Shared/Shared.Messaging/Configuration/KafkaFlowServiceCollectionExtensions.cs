@@ -59,6 +59,8 @@ public static class KafkaFlowServiceCollectionExtensions
                         .WithName($"{settings.ConsumerGroupId}-{consumer.Topic}")
                         .WithAutoOffsetReset(KafkaFlow.AutoOffsetReset.Earliest)
                         .WithMaxPollIntervalMs(300_000)
+                        .WithWorkersCount(1)
+                        .WithBufferSize(10)
                         .WithManualMessageCompletion()
                         .WithConsumerConfig(new ConsumerConfig
                         {

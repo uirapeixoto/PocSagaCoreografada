@@ -19,6 +19,7 @@ builder.Services.AddOutboxPublisher(builder.Configuration);
 
 builder.Services.AddSagaKafka(builder.Configuration,
 [
+    new KafkaConsumerRegistration(Topics.PaymentFailed, typeof(PaymentFailedConsumer)),
     new KafkaConsumerRegistration(Topics.PaymentRefunded, typeof(PaymentRefundedConsumer)),
     new KafkaConsumerRegistration(Topics.ShipmentFailed, typeof(ShipmentFailedConsumer))
 ]);

@@ -22,6 +22,7 @@
 - [x] Endpoint `POST /orders` conforme [API-CONTRACTS.md §3.1](./API-CONTRACTS.md#31-order-service-orderapi) — grava pedido + evento `OrderCreated` na outbox, mesma transação.
 - [x] Endpoint `GET /orders/{orderId}` e `GET /orders`.
 - [x] `OutboxPublisherService` (`IHostedService`, em `Order.Worker`) publicando no tópico `order.created`.
+- [x] Consumer de `PaymentFailed` (tópico `payment.failed`) → `CancelOrderCommand` → `OrderCancelled`.
 - [x] Consumer de `PaymentRefunded` (tópico `payment.refunded`) → `CancelOrderCommand` → `OrderCancelled`.
 - [x] Consumer de `ShipmentFailed` (tópico `shipment.failed`) → `CancelOrderCommand` → `OrderCancelled`.
 - [x] `IdempotencyBehavior` no pipeline MediatR conforme [arquitetura §6](./poc-saga-coreografada-kafka-dotnet.md#6-idempotência--traduzindo-o-padrão-do-artigo-para-net).

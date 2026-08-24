@@ -1,5 +1,8 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+﻿FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
+
+# Clear NuGet cache to avoid fallback path issues
+RUN rm -rf ~/.nuget/packages/* 2>/dev/null || true
 
 COPY Directory.Build.props Directory.Packages.props ./
 COPY src/Shared/Shared.Contracts/Shared.Contracts.csproj src/Shared/Shared.Contracts/
@@ -9,11 +12,11 @@ COPY src/Stock.Service/Stock.Domain/Stock.Domain.csproj src/Stock.Service/Stock.
 COPY src/Stock.Service/Stock.Application/Stock.Application.csproj src/Stock.Service/Stock.Application/
 COPY src/Stock.Service/Stock.Infrastructure/Stock.Infrastructure.csproj src/Stock.Service/Stock.Infrastructure/
 COPY src/Stock.Service/Stock.Worker/Stock.Worker.csproj src/Stock.Service/Stock.Worker/
-RUN dotnet restore src/Stock.Service/Stock.Worker/Stock.Worker.csproj
+RUN dotnet nuget locals all --clear && dotnet restore src/Stock.Service/Stock.Worker/Stock.Worker.csproj
 
 COPY src/Shared/ src/Shared/
 COPY src/Stock.Service/ src/Stock.Service/
-RUN dotnet publish src/Stock.Service/Stock.Worker/Stock.Worker.csproj -c Release -o /app --no-restore
+RUN dotnet publish src/Stock.Service/Stock.Worker/Stock.Worker.csproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app

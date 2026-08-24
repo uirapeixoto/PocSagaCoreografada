@@ -1,13 +1,14 @@
 using System.Text.Json;
 using KafkaFlow;
 using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 using Shared.Contracts.Common;
 using Shared.Contracts.Events;
 using Stock.Application.Commands.ReserveStock;
 
 namespace Stock.Worker.Consumers;
 
-public sealed class PaymentApprovedConsumer(ISender sender) : IMessageHandler<string>
+public sealed class PaymentApprovedConsumer(IServiceScopeFactory scopeFactory) : IMessageHandler<string>
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
@@ -16,7 +17,10 @@ public sealed class PaymentApprovedConsumer(ISender sender) : IMessageHandler<st
         var envelope = JsonSerializer.Deserialize<EventEnvelope<PaymentApprovedPayload>>(message, SerializerOptions)
             ?? throw new InvalidOperationException("Payload de PaymentApproved inválido.");
 
-        await sender.Send(new ReserveStockCommand(
+        using var scope = scopeFactory.CreateScope();
+        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+
+        await mediator.Send(new ReserveStockCommand(
             envelope.EventId,
             envelope.EventType,
             envelope.Payload.OrderId,

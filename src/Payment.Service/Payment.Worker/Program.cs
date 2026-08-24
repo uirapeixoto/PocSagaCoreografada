@@ -23,5 +23,7 @@ builder.Services.AddSagaKafka(builder.Configuration,
     new KafkaConsumerRegistration(Topics.StockRejected, typeof(StockRejectedConsumer))
 ]);
 
+
+
 var host = builder.Build();
 host.Run();

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using KafkaFlow;
+using Microsoft.Extensions.DependencyInjection;
 using SagaDashboard.Infrastructure.Persistence;
 
 namespace SagaDashboard.Worker.Consumers;
@@ -9,9 +10,11 @@ namespace SagaDashboard.Worker.Consumers;
 /// (see docs/API-CONTRACTS.md §1), so this handler only needs the envelope's common
 /// fields plus a best-effort OrderId extraction — it never interprets business meaning.
 /// One instance is registered per subscribed topic (see Program.cs), since KafkaFlow
-/// keys handler registration by topic, not by payload type.
+/// keys handler registration by topic, not by payload type. KafkaFlow registers
+/// handlers as singletons, so a scope is created per message to resolve the scoped
+/// SagaProjectionRepository (backed by a scoped DbContext).
 /// </summary>
-public sealed class SagaEventProjectionConsumer(SagaProjectionRepository repository) : IMessageHandler<string>
+public sealed class SagaEventProjectionConsumer(IServiceScopeFactory scopeFactory) : IMessageHandler<string>
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
@@ -28,6 +31,8 @@ public sealed class SagaEventProjectionConsumer(SagaProjectionRepository reposit
         var correlationId = metadata.GetProperty("correlationId").GetString()!;
         var sourceService = metadata.GetProperty("sourceService").GetString()!;
 
+        using var scope = scopeFactory.CreateScope();
+        var repository = scope.ServiceProvider.GetRequiredService<SagaProjectionRepository>();
         await repository.ApplyEventAsync(correlationId, orderId, eventType, occurredAt, sourceService, context.ConsumerContext.WorkerStopped);
 
         context.ConsumerContext.Complete();

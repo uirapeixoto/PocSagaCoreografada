@@ -4,3 +4,8 @@ GET {{Payment.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+GET {{Payment.Api_HostAddress}}/payments/341c5f78-7628-472e-bda8-12bd1c325e3a
+Accept: application/json
+
+###

@@ -1,0 +1,15 @@
+{
+  "theme": "auto",
+  "model": "claude-opus",
+  "mcpServers": {
+    "saga-audit": {
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "D:\\desenvolvimento\\dotnet\\PocSagaCoreografada\\src\\SagaAudit.Mcp\\SagaAudit.Mcp.csproj",
+        "--no-build"
+      ]
+    }
+  }
+}

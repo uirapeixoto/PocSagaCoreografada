@@ -1,5 +1,8 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+﻿FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
+
+# Clear NuGet cache to avoid fallback path issues
+RUN rm -rf ~/.nuget/packages/* 2>/dev/null || true
 
 COPY Directory.Build.props Directory.Packages.props ./
 COPY src/Shared/Shared.Contracts/Shared.Contracts.csproj src/Shared/Shared.Contracts/
@@ -9,11 +12,11 @@ COPY src/Payment.Service/Payment.Domain/Payment.Domain.csproj src/Payment.Servic
 COPY src/Payment.Service/Payment.Application/Payment.Application.csproj src/Payment.Service/Payment.Application/
 COPY src/Payment.Service/Payment.Infrastructure/Payment.Infrastructure.csproj src/Payment.Service/Payment.Infrastructure/
 COPY src/Payment.Service/Payment.Worker/Payment.Worker.csproj src/Payment.Service/Payment.Worker/
-RUN dotnet restore src/Payment.Service/Payment.Worker/Payment.Worker.csproj
+RUN dotnet nuget locals all --clear && dotnet restore src/Payment.Service/Payment.Worker/Payment.Worker.csproj
 
 COPY src/Shared/ src/Shared/
 COPY src/Payment.Service/ src/Payment.Service/
-RUN dotnet publish src/Payment.Service/Payment.Worker/Payment.Worker.csproj -c Release -o /app --no-restore
+RUN dotnet publish src/Payment.Service/Payment.Worker/Payment.Worker.csproj -c Release -o /app
 
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app

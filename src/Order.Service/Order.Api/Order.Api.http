@@ -4,3 +4,20 @@ GET {{Order.Api_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+POST {{Order.Api_HostAddress}}/orders
+Accept: application/json
+
+{
+  "customerId": "c33697ac-2651-437c-9ec3-41a8cad018c4",
+  "items": [
+    {
+      "sku": "SKU-001",
+      "quantity": 2,
+      "price": 59.90
+    }
+  ],
+}
+
+###
+
+

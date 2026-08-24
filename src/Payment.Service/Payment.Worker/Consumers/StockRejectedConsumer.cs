@@ -1,6 +1,7 @@
 using System.Text.Json;
 using KafkaFlow;
 using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 using Payment.Application.Commands.RefundPayment;
 using Shared.Contracts.Common;
 using Shared.Contracts.Events;
@@ -11,7 +12,7 @@ namespace Payment.Worker.Consumers;
 /// The compensation trigger: the Payment Service alone decides to refund when it sees
 /// StockRejected. See docs/poc-saga-coreografada-kafka-dotnet.md §1.2.
 /// </summary>
-public sealed class StockRejectedConsumer(ISender sender) : IMessageHandler<string>
+public sealed class StockRejectedConsumer(IServiceScopeFactory scopeFactory) : IMessageHandler<string>
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
@@ -20,7 +21,10 @@ public sealed class StockRejectedConsumer(ISender sender) : IMessageHandler<stri
         var envelope = JsonSerializer.Deserialize<EventEnvelope<StockRejectedPayload>>(message, SerializerOptions)
             ?? throw new InvalidOperationException("Payload de StockRejected inválido.");
 
-        await sender.Send(new RefundPaymentCommand(
+        using var scope = scopeFactory.CreateScope();
+        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+
+        await mediator.Send(new RefundPaymentCommand(
             envelope.EventId,
             envelope.EventType,
             envelope.Payload.OrderId,

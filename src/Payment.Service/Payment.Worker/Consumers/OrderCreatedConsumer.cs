@@ -1,13 +1,14 @@
 using System.Text.Json;
 using KafkaFlow;
 using MediatR;
+using Microsoft.Extensions.DependencyInjection;
 using Payment.Application.Commands.ApprovePayment;
 using Shared.Contracts.Common;
 using Shared.Contracts.Events;
 
 namespace Payment.Worker.Consumers;
 
-public sealed class OrderCreatedConsumer(ISender sender) : IMessageHandler<string>
+public sealed class OrderCreatedConsumer(IServiceScopeFactory scopeFactory) : IMessageHandler<string>
 {
     private static readonly JsonSerializerOptions SerializerOptions = new(JsonSerializerDefaults.Web);
 
@@ -16,7 +17,10 @@ public sealed class OrderCreatedConsumer(ISender sender) : IMessageHandler<strin
         var envelope = JsonSerializer.Deserialize<EventEnvelope<OrderCreatedPayload>>(message, SerializerOptions)
             ?? throw new InvalidOperationException("Payload de OrderCreated inválido.");
 
-        await sender.Send(new ApprovePaymentCommand(
+        using var scope = scopeFactory.CreateScope();
+        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
+
+        await mediator.Send(new ApprovePaymentCommand(
             envelope.EventId,
             envelope.EventType,
             envelope.Payload.OrderId,
